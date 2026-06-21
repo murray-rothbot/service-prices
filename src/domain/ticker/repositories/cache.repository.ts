@@ -1,6 +1,7 @@
 import { HttpService } from '@nestjs/axios'
 import { AxiosResponse } from 'axios'
-import { CACHE_MANAGER, Inject, Injectable, Logger } from '@nestjs/common'
+import { Inject, Injectable, Logger } from '@nestjs/common'
+import { CACHE_MANAGER } from '@nestjs/cache-manager'
 import { catchError, lastValueFrom, map } from 'rxjs'
 import { TickerRequestDto, TickerResponseDto } from '../dto'
 import { ITickerRepository } from '../interfaces/ticker-repository.interface'
