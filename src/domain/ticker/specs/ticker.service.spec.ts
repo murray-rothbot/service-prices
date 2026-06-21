@@ -12,7 +12,7 @@ import { KrakenRepository } from './../repositories'
 import { KuCoinRepository } from './../repositories'
 import { MercadoBitcoinRepository } from './../repositories'
 import { OKXRepository } from './../repositories'
-import { CacheModule } from '@nestjs/common'
+import { CacheModule } from '@nestjs/cache-manager'
 import { ConfigModule } from '@nestjs/config'
 
 describe('TickerService', () => {

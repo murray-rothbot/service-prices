@@ -1,4 +1,5 @@
-import { CacheModule, Module } from '@nestjs/common'
+import { Module } from '@nestjs/common'
+import { CacheModule } from '@nestjs/cache-manager'
 import { TickerService } from './ticker.service'
 import { TickerController } from './ticker.controller'
 import { HttpModule } from '@nestjs/axios'
