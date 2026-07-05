@@ -5,7 +5,7 @@ import { CacheRepository } from './cache.repository'
 @Injectable()
 export class BitgetRepository extends CacheRepository {
   source = 'Bitget'
-  baseUrl = 'https://api.bitget.com/api/spot/v1'
+  baseUrl = 'https://api.bitget.com/api/v2/spot'
 
   getTickerCode(symbol: string): string {
     const tickers = {
@@ -16,12 +16,15 @@ export class BitgetRepository extends CacheRepository {
   }
 
   getTickerURL(ticker: string): string {
-    return `${this.baseUrl}/market/ticker?symbol=${ticker}_SPBL`
+    return `${this.baseUrl}/market/tickers?symbol=${ticker}`
   }
 
   repositoryToPrice(data: IBitgetTicker) {
-    const { close } = data.data
+    const { lastPr, change24h } = data.data[0]
 
-    return { price: close }
+    return {
+      price: lastPr,
+      change24h: (+change24h * 100).toFixed(2),
+    }
   }
 }

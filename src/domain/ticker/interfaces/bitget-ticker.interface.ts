@@ -1,22 +1,23 @@
 export type IBitgetTicker = {
   code: string
   data: {
+    askPr: string
     askSz: string
-    baseVol: string
+    baseVolume: string
+    bidPr: string
     bidSz: string
-    buyOne: string
-    change: string
-    changeUtc: string
-    close: string
+    change24h: string
+    changeUtc24h: string
     high24h: string
+    lastPr: string
     low24h: string
-    openUtc0: string
-    quoteVol: string
-    sellOne: string
+    open: string
+    openUtc: string
+    quoteVolume: string
     symbol: string
     ts: string
-    usdtVol: string
-  }
+    usdtVolume: string
+  }[]
   msg: string
-  requestTime: string
+  requestTime: number
 }
